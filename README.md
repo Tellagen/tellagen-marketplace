@@ -58,10 +58,12 @@ Restart Claude Desktop, then ask Claude to sign in to Tellagen. If you already h
 
 ## What's included
 
-- **Tellagen MCP server** (`@tellagen/mcp-server`, the newest 0.5 release) — 50 tools for reading incidents, running diagnoses, posting findings, causes and figures, and promoting to timelines; 32 are listed at the start
+- **Tellagen MCP server** (`@tellagen/mcp-server`, the newest 0.13 release): 66 tools for reading incidents, running diagnoses, working on a response and answering postmortem requests; 37 are listed at the start
 - **`/tellagen:connect`** — sign in with your browser (Claude Code only)
 - **`/tellagen:diagnose [run or incident]`** — find the run that waits for you and diagnose it (Claude Code only)
+- **`/tellagen:check-tools`**: recheck which tools this client can use and tell Tellagen (Claude Code only)
 - **Investigation skill** (`/tellagen:investigate`) — structured workflow that walks Claude through a full incident investigation (Claude Code only)
+- **Overview skill** (`/tellagen:overview`): what Tellagen is for and how to connect a client (Claude Code only)
 - **Hooks** (Claude Code only) — a note at session start when the sign-in is missing or a run is open, and the recording of Grafana, GitHub, `kubectl` and `gh` calls as steps of the open run. The recording sends the tool, the query or command with tokens and passwords masked, and a short summary, never the whole result. Turn it off with the plugin option **Record steps of a diagnosis**
 
 ## Usage
@@ -98,7 +100,7 @@ A listened run only reads. It may use the Tellagen diagnosis tools (so it writes
 
 ## MCP tools
 
-The server lists 32 of its 50 tools at the start: the `diagnosis` and `incidents` sets. The main tools of a diagnosis:
+The server lists 37 of its 66 tools at the start: the `diagnosis` and `incidents` sets. The main tools of a diagnosis:
 
 | Tool | Description |
 |------|-------------|
@@ -113,7 +115,7 @@ The server lists 32 of its 50 tools at the start: the `diagnosis` and `incidents
 | `tellagen_complete_investigation` | Check the result and close the run |
 | `tellagen_sign_in` | Sign in with the browser |
 
-Other tools (incidents, timeline, postmortems, runbooks, settings checks) are listed when a task needs them: Claude calls `tellagen_enable_toolset`. The [server README](https://github.com/Tellagen/tellagen-mcp-server#tools) lists every tool.
+Other tools (response, timeline, postmortem, settings) are listed when a task needs them: Claude calls `tellagen_enable_toolset`. The [server README](https://github.com/Tellagen/tellagen-mcp-server#tools) lists every tool.
 
 ## Works with your existing tools
 
@@ -126,6 +128,10 @@ The plugin composes with any MCP servers you already have configured:
 - **Kubernetes** — pod restarts, OOMKills, events
 
 No extra configuration on the Tellagen side — just install the vendor MCP servers and Claude uses them.
+
+## Privacy
+
+The [plugin README](https://github.com/Tellagen/tellagen-plugin#privacy-policy) says what the plugin sends and stores. The [Tellagen Privacy Policy](https://tellagen.com/privacy) covers the data in your workspace.
 
 ## Requirements
 
