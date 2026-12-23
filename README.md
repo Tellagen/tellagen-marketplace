@@ -58,7 +58,7 @@ Restart Claude Desktop, then ask Claude to sign in to Tellagen. If you already h
 
 ## What's included
 
-- **Tellagen MCP server** (`@tellagen/mcp-server`, the newest 0.13 release): 66 tools for reading incidents, running diagnoses, working on a response and answering postmortem requests; 37 are listed at the start
+- **Tellagen MCP server** (`@tellagen/mcp-server`, the newest 0.14 release): 70 tools for reading incidents, running diagnoses, working on a response and answering postmortem requests; Claude Code lists every tool that your key can use
 - **`/tellagen:connect`** — sign in with your browser (Claude Code only)
 - **`/tellagen:diagnose [run or incident]`** — find the run that waits for you and diagnose it (Claude Code only)
 - **`/tellagen:check-tools`**: recheck which tools this client can use and tell Tellagen (Claude Code only)
@@ -100,7 +100,7 @@ A listened run only reads. It may use the Tellagen diagnosis tools (so it writes
 
 ## MCP tools
 
-The server lists 37 of its 66 tools at the start: the `diagnosis` and `incidents` sets. The main tools of a diagnosis:
+In Claude Code all 70 tools are on at the start, because Claude Code searches for a tool when it needs it. With a key or a sign-in, the server lists only the tools that the key can use. The main tools of a diagnosis:
 
 | Tool | Description |
 |------|-------------|
@@ -115,7 +115,7 @@ The server lists 37 of its 66 tools at the start: the `diagnosis` and `incidents
 | `tellagen_complete_investigation` | Check the result and close the run |
 | `tellagen_sign_in` | Sign in with the browser |
 
-Other tools (response, timeline, postmortem, settings) are listed when a task needs them: Claude calls `tellagen_enable_toolset`. The [server README](https://github.com/Tellagen/tellagen-mcp-server#tools) lists every tool.
+If you turn tool search off (`ENABLE_TOOL_SEARCH=false`), only the `diagnosis` and `incidents` sets are on (42 tools), and Claude calls `tellagen_enable_toolset` for the others (response, timeline, postmortem, settings). The [server README](https://github.com/Tellagen/tellagen-mcp-server#tools) lists every tool.
 
 ## Works with your existing tools
 
